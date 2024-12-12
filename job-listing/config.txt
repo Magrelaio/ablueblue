@@ -1,0 +1,51 @@
+<?php
+/**
+ * Untuk mengubah negara tertentu, ubah value konstanta COUNTRY sesuai dengan kode negara
+ *
+ * code	   country
+ * ====================
+ * au => Australia
+ * at => Austria
+ * be => Belgium
+ * br => Brazil
+ * ca => Canada
+ * cn => China
+ * eg => Egypt
+ * fr => France
+ * de => Germany
+ * in => India
+ * id => Indonesia
+ * ie => Ireland
+ * it => Italy
+ * jp => Japan
+ * lu => Luxembourg
+ * my => Malaysia
+ * nl => Netherlands
+ * nz => New
+ * ng => Nigeria
+ * pk => Pakistan
+ * ph => Philippines
+ * pl => Poland
+ * pt => Portugal
+ * qa => Qatar
+ * ru => Russia
+ * sa => Saudi
+ * sg => Singapore
+ * za => South Africa
+ * es => Spain
+ * se => Sweden
+ * ch => Switzerland
+ * th => Thailand
+ * ae => United Arab Emirates
+ * uk => United Kingdom
+ * us => United State
+ * vn => Vietnam
+ * */
+
+define("LOCALE","en_US");
+define("COUNTRY","us");
+define("WEB_NAME","Job Search");
+define("SITE_TITLE","Job Search");
+define("DESCRYPTION","Search jobs. Get the right job with company ratings, salaries. 100,000 open jobs. Get hired!");
+define("PROTOCOL","https");
+/*END Seting*/

@@ -1,0 +1,60 @@
+# Ignore vendor directory (Composer dependencies)
+
+vendor/
+
+
+
+# Ignore system cache or temporary files
+
+*.log
+
+*.cache
+
+*.tmp
+
+
+
+# Ignore Composer lock file (optional, depending on workflow)
+
+composer.lock
+
+
+
+# Ignore IDE and editor-specific files
+
+.idea/
+
+.vscode/
+
+*.swp
+
+*.swo
+
+
+
+# Ignore OS-generated files
+
+.DS_Store
+
+Thumbs.db
+
+
+
+# Ignore auto-generated lock files
+
+pedido.lock
+
+
+
+# Ignore node_modules if Node.js is used
+
+node_modules/
+
+
+
+
+
+extras/
+
+script-sorteiobe-v16.05.zip
+

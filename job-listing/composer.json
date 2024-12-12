@@ -1,0 +1,8 @@
+{"config": {
+        "platform-check": false
+    },
+    "require": {
+        "fakerphp/faker": "^1.22",
+        "jbroadway/urlify": "^1.2"
+    }
+}
