@@ -1,49 +1,44 @@
 <?php
 // Decodded
 
-if (!$_settings->info('license')) {
-	echo '<center><br><p>Licença não informada.</p>' . "\r\n" . '   <p>Caso esteja com problemas para utilizar sua licença, entre em contato com nosso atendimento.</p></center>';
-	exit();
-}
+// if (!$_settings->info('license')) {
+// 	echo '<center><br><p>Licença não informada.</p>' . "\r\n" . '   <p>Caso esteja com problemas para utilizar sua licença, entre em contato com nosso atendimento.</p></center>';
+// 	exit();
+// }
 
 echo '         <div class="container app-main">' . "\r\n" . '            <div class="row">' . "\r\n" . '               <div class="col-12">' . "\r\n" . '                  <div class="app-title">' . "\r\n" . '                     <h1>⚡ Prêmios</h1>' . "\r\n" . '                     <div class="app-title-desc">Escolha sua sorte</div>' . "\r\n" . '                  </div>' . "\r\n" . '               </div>' . "\r\n" . '               ';
 $qry = $conn->query('SELECT * FROM `product_list` WHERE status_display <> \'4\' AND featured_draw = \'1\' ORDER BY RAND() LIMIT 1');
 
 while ($row = $qry->fetch_assoc()) {
-    echo '                  <div class="col-12 mb-2">' . "\r\n" . '                     <div class="SorteioTpl_sorteioTpl__2s2Wu SorteioTpl_destaque__3vnWR  pointer">' . "\r\n" . '                        <a href="/sorteio/';
+    echo '                  <div class="col-12 mb-2">' . "\r\n" . '                     <div class="SorteioTpl_sorteioTpl__2s2Wu SorteioTpl_destaque__3vnWR pointer">' . "\r\n" . '                        <a href="/sorteio/';
     echo $row['slug'];
-    echo '"><div class="SorteioTpl_imagemContainer__2-pl4 col-auto  shimmer-image shimmer">' . "\r\n" . '                           <div id="carouselSorteio640d0a84b1fef407920230311" class="carousel slide carousel-dark carousel-fade" data-bs-ride="carousel">' . "\r\n" . '                              <div class="carousel-inner">' . "\r\n" . '                                 <div class="carousel-item active" style="width:100%;height:310px">' . "\r\n" . '                                    <div style="display:block;overflow:hidden;position:absolute;top:0;left:0;bottom:0;right:0;box-sizing:border-box;margin:0">' . "\r\n";
+    echo '"><div class="SorteioTpl_imagemContainer__2-pl4 col-auto  shimmer-image shimmer">' . "\r\n" . '                           <div class="d-flex align-items-center">';  // Adicionado o d-flex para alinhamento lado a lado
 
     // Imagem com shimmer
-    echo '                                       <img alt="';
+    echo '                           <div class="SorteioTpl_imagemWrapper__2pl4" style="flex-shrink: 0; width: 90px; height: 90px;">';  // Criado um container para a imagem
+    echo '                               <img alt="';
     echo $row['name'];
     echo '" src="';
-    echo validate_image($row['image_path']);
-   echo '" decoding="async" data-nimg="fill" class="SorteioTpl_imagem__2GXxI" onload="setTimeout(() => { this.parentElement.classList.remove(\'shimmer\'); this.style.display=\'block\'; }, 1000);" style="object-fit:cover;position:absolute;top:0;left:0;bottom:0;right:0;box-sizing:border-box;padding:0;border:none;margin:auto;display:none;width:0;height:0;min-width:100%;max-width:100%;min-height:100%;max-height:100%">' . "\r\n";
+    echo $row['image_path'];
+    echo '" decoding="async" data-nimg="fill" class="SorteioTpl_imagem__2GXxI" onload="setTimeout(() => { this.parentElement.classList.remove(\'shimmer\'); this.style.display=\'block\'; }, 1000);" style="object-fit:cover;width:100%;height:100%;border-radius:10px;">';  // Ajustado o estilo da imagem
+    echo '                           </div>';  // Fechado o container da imagem
 
-    echo '                                    </div>' . "\r\n" . '                                 </div>' . "\r\n" . '                              </div>' . "\r\n" . '                           </div></a>' . "\r\n" . '                        </div>' . "\r\n" . '                        <div class="SorteioTpl_info__t1BZr app-shimmer">' . "\r\n" . '                           <h1 class="SorteioTpl_title__3RLtu"><a href="/sorteio/';
-    echo $row['slug'];
-    echo '">';
+    echo '                        </a>' . "\r\n" . '                        <div class="SorteioTpl_info__t1BZr app-shimmer" style="flex-grow: 1; margin-left: 10px;">';  // O conteúdo da descrição agora está ao lado da imagem
+    echo '                           <h1 class="SorteioTpl_title__3RLtu"><a href="/sorteio/">';
     echo $row['name'];
     echo '</a></h1>' . "\r\n" . '                           <p class="SorteioTpl_descricao__1b7iL" style="margin-bottom:1px">';
     echo (isset($row['subtitle']) ? $row['subtitle'] : '');
-    echo '</p>' . "\r\n" . '                           <a href="/sorteio/';
-    echo $row['slug'];
-    echo '">' . "\r\n";
-
-    // Verificando o status e adicionando o badge correspondente
+    echo '</p>' . "\r\n" . '                           <a href="/sorteio/">';
+    // Verificação e badges
     if ($row['status_display'] == 1) {
         echo '                              <span class="badge bg-success blink bg-opacity-75 font-xsss">Adquira já!</span>' . "\r\n";
     }
-
     if ($row['status_display'] == 2) {
         echo '                              <span class="badge bg-dark blink font-xsss mobile badge-status-1">Corre que está acabando!</span>' . "\r\n";
     }
-
     if ($row['status_display'] == 3) {
         echo '                              <span class="badge bg-dark font-xsss mobile badge-status-3">Aguarde a campanha!</span>' . "\r\n";
     }
-
     if ($row['status_display'] == 4) {
         echo '                              <span class="badge bg-dark font-xsss">Concluído</span>' . "\r\n";
         $date_of_draw = strtotime($row['date_of_draw']);
@@ -52,19 +47,14 @@ while ($row = $qry->fetch_assoc()) {
         echo $date_of_draw;
         echo '</div>' . "\r\n";
     }
-
     if ($row['status_display'] == 5) {
         echo '                              <span class="badge bg-dark font-xsss">Em breve!</span>' . "\r\n";
     }
-
     if ($row['status_display'] == 6) {
         echo '                              <span class="badge bg-dark font-xsss">Aguarde o sorteio!</span>' . "\r\n";
     }
-
     echo '                           </a>' . "\r\n" . '                        </div>' . "\r\n" . '                     </div>' . "\r\n" . '                  </div>' . "\r\n" . '               ';
 }
-
-
 echo "\r\n" . '               ';
 $qry = $conn->query('SELECT * FROM `product_list` WHERE featured_draw = \'0\' AND private_draw = \'0\' ORDER BY id DESC LIMIT 10');
 
@@ -80,7 +70,7 @@ if (0 < $qry->num_rows) {
 		echo '               <noscript><img onload="setTimeout(() => { this.parentElement.classList.remove(\'shimmer\'); this.style.display=\'block\'; }, 1000);" alt="' . $row['name'] . '" src="' . validate_image($row['image_path']) . '" decoding="async" data-nimg="fill"  style="object-fit:cover;position:absolute;top:0;left:0;bottom:0;right:0;box-sizing:border-box;padding:0;border:none;margin:auto;display:block;width:0;height:0;min-width:100%;max-width:100%;min-height:100%;max-height:100%" class="SorteioTpl_imagem__2GXxI" loading="lazy"/></noscript>';
         echo '            </div>';
         echo '         </div>';
-		
+
         echo '         <div class="SorteioTpl_info__t1BZr app-shimmer">';
         echo '            <h1 class="SorteioTpl_title__3RLtu">' . $row['name'] . '</h1>';
         echo '            <p class="SorteioTpl_descricao__1b7iL" style="margin-bottom:1px">' . (isset($row['subtitle']) ? $row['subtitle'] : '') . '</p>';

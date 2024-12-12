@@ -24,7 +24,9 @@ class DBConnection
 
 	public function __destruct()
 	{
-		$this->conn->close();
+		if ($this->conn && $this->conn->ping()) {  // Verifica se a conexão ainda está ativa
+			$this->conn->close();
+		}
 	}
 }
 

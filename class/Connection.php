@@ -15,8 +15,8 @@ class DBConnection
 			$this->conn = new mysqli($this->host, $this->username, $this->password, $this->database);
 			$this->conn->set_charset('utf8mb4');
 
-			if (!$this->conn) {
-				echo 'Cannot connect to database server';
+			if ($this->conn->connect_error) {
+				echo 'Cannot connect to database server: ' . $this->conn->connect_error;
 				exit();
 			}
 		}
@@ -24,7 +24,9 @@ class DBConnection
 
 	public function __destruct()
 	{
-		$this->conn->close();
+		if ($this->conn && $this->conn->ping()) {  // Verifica se a conexão ainda está ativa
+			$this->conn->close();
+		}
 	}
 }
 
