@@ -227,7 +227,7 @@ function singleListingMap() {
 	    attribution: " &copy;  <a href='https://www.mapbox.com/about/maps/'>Mapbox</a> &copy;  <a href='http://www.openstreetmap.org/copyright'>OpenStreetMap</a>",
 	    maxZoom: 18,
 	    id: 'mapbox.streets',
-	    accessToken: 'pk.eyJ1IjoidmFzdGVyYWQiLCJhIjoiY2p5cjd0NTc1MDdwaDNtbnVoOGwzNmo4aSJ9.BnYb645YABOY2G4yWAFRVw'
+	    accessToken: ''
 	}).addTo(map_single);
 	
 
